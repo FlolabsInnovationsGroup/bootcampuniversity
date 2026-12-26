@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
-import { SiteNavbar } from "@/components/site-navbar";
-import { Footer } from "@/components/Footer";
-import { NoOrphanWords } from "@/components/ui/no-orphan-words";
 import { JsonLd } from "@/components/json-ld";
 import { OG_IMAGE, jsonLdGraph } from "@/lib/seo";
 import {
@@ -144,18 +141,10 @@ export default function RootLayout({
         </noscript>
         {/* End Google Tag Manager (noscript) */}
 
-        <a href="#main-content" className="skip-link focus-ring">
-          Skip to main content
-        </a>
+        {/* Page chrome (navbar, main, footer) lives in the route-group layouts:
+            app/(site)/layout.tsx for the inner pages, app/(home) for the homepage. */}
+        {children}
 
-        <SiteNavbar />
-
-        <main id="main-content" className="container-shell min-w-0 py-10">
-          {children}
-        </main>
-
-        <Footer />
-        <NoOrphanWords />
         <JsonLd data={siteJsonLd} />
       </body>
     </html>
